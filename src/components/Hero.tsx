@@ -3,73 +3,78 @@ import { motion } from 'motion/react';
 
 export const Hero = () => {
   return (
-    <section id="hero" className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
+    <section id="hero" className="relative min-h-screen flex items-end overflow-hidden bg-navy">
+      <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=2069&auto=format&fit=crop"
-          alt="Pressure Washing Background"
-          className="w-full h-full object-cover"
-          referrerPolicy="no-referrer"
+          src="/images/hero-bg.png"
+          alt="Professional pressure washing a residential driveway"
+          className="w-full h-full object-cover opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-dark/90" />
-        <div className="absolute inset-0 bg-royal-blue/10 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/30" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pb-20 md:pb-28 pt-32 w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+          className="max-w-2xl"
         >
-          <span className="inline-block py-1 px-3 rounded-full bg-royal-blue/20 border border-royal-blue/40 text-royal-blue text-sm font-bold tracking-widest uppercase mb-6 backdrop-blur-sm">
-            Keeping Dallas Clean
-          </span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-            Dallas’ Premier <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-royal-blue to-cyan-200">
-              Pressure Washing Experts
+          <div className="flex items-center gap-3 mb-8">
+            <div className="h-px w-12 bg-teal" />
+            <span className="text-teal text-[13px] font-semibold tracking-[0.2em] uppercase">
+              Humble, TX &amp; Greater Houston
             </span>
+          </div>
+
+          <h1 className="text-[clamp(2.5rem,5vw,4.25rem)] font-heading text-white leading-[1.1] mb-6">
+            Pressure washing that restores&nbsp;
+            <span className="italic text-gold">& protects.</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light">
-            High-end exterior cleaning for homes & businesses across DFW. 
-            We restore beauty and protect your investment.
+
+          <p className="text-lg text-white/60 mb-10 max-w-lg leading-relaxed font-light">
+            Roofs, driveways, patios, decks, sidewalks, and concrete parking.
+            Fully insured. Satisfaction guaranteed. Serving Greater Houston.
           </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+
+          <div className="flex flex-col sm:flex-row items-start gap-4 mb-16">
             <a
               href="#contact"
-              className="w-full sm:w-auto bg-gold hover:bg-gold-hover text-black font-bold py-4 px-8 rounded-full transition-all transform hover:scale-105 flex items-center justify-center gap-2 shadow-lg shadow-gold/20"
+              className="group bg-teal hover:bg-teal-dark text-white font-semibold py-3.5 px-8 rounded-md transition-colors duration-200 flex items-center gap-3 text-[15px]"
             >
               Get a Free Quote
-              <ArrowRight size={20} />
+              <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
             <a
-              href="tel:+1234567890"
-              className="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 font-bold py-4 px-8 rounded-full transition-all flex items-center justify-center gap-2"
+              href="tel:+18324280914"
+              className="text-white/50 hover:text-white font-medium py-3.5 px-2 transition-colors duration-200 flex items-center gap-2.5 text-[15px]"
             >
-              <Phone size={20} />
-              Call Now
+              <Phone size={16} />
+              (832) 428-0914
             </a>
+          </div>
+
+          {/* Trust indicators */}
+          <div className="grid grid-cols-3 gap-px max-w-md">
+            {[
+              { value: "5+", label: "Years Experience" },
+              { value: "500+", label: "Properties Cleaned" },
+              { value: "100%", label: "Satisfaction Rate" },
+            ].map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 + i * 0.15, ease: [0.25, 0.1, 0.25, 1] }}
+                className={`${i > 0 ? 'border-l border-white/10 pl-3 sm:pl-6' : ''}`}
+              >
+                <p className="text-2xl md:text-3xl font-heading text-white">{stat.value}</p>
+                <p className="text-[10px] sm:text-[11px] text-white/40 tracking-wide uppercase mt-1 font-medium">{stat.label}</p>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
-      >
-        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
-          <motion.div
-            animate={{ y: [0, 12, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5 }}
-            className="w-1.5 h-1.5 bg-gold rounded-full"
-          />
-        </div>
-      </motion.div>
     </section>
   );
 };

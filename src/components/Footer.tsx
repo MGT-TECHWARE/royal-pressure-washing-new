@@ -2,75 +2,72 @@ import { Facebook, Instagram, Twitter } from 'lucide-react';
 
 export const Footer = () => {
   return (
-    <footer className="bg-dark border-t border-white/10 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          
-          {/* Brand */}
-          <div>
-            <div className="flex items-center gap-2 mb-6">
-              <img 
-                src="https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-1/637424558_122102489763263468_4349248179243756201_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=hDhkTJ6rIzcQ7kNvwHS5rQM&_nc_oc=AdkUBW71xUKjJRVmin_Ghyreq6SNYEbcRB4j2MLvEnqk1oIb6Kcu8pdrfQCObizqtHxEFWBQabCU1K52G5-nX0UO&_nc_zt=24&_nc_ht=scontent-den2-1.xx&_nc_gid=MIcX2d5g1woOAA6dib-mbw&_nc_ss=8&oh=00_Afykqy2Vy9mHTvj0TgD64UqYlc2SpiuE7yYnc91UZoWcvA&oe=69AE8003" 
-                alt="Royal Pressure Washing Logo" 
-                className="h-10 w-10 rounded-full border border-gold object-cover"
-                referrerPolicy="no-referrer"
+    <footer className="bg-navy pt-20 pb-10">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
+
+          <div className="lg:col-span-4">
+            <div className="mb-5">
+              <img
+                src="/images/logo.png"
+                alt="Royal Pressure Washing"
+                className="h-24 w-auto object-contain brightness-0 invert"
               />
-              <span className="font-heading font-bold text-lg text-white">
-                ROYAL <span className="text-gold">PRESSURE WASHING</span>
-              </span>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Keeping Dallas clean, one driveway at a time. Professional, reliable, and detail-oriented exterior cleaning services.
+            <p className="text-white/35 text-[14px] leading-relaxed max-w-xs">
+              Keeping Houston-area properties clean, one home at a time. Professional, reliable, and detail-oriented exterior cleaning services.
             </p>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4 className="text-white font-bold mb-6">Services</h4>
-            <ul className="space-y-3 text-gray-400 text-sm">
-              <li><a href="#" className="hover:text-gold transition-colors">Driveway Cleaning</a></li>
-              <li><a href="#" className="hover:text-gold transition-colors">House Washing</a></li>
-              <li><a href="#" className="hover:text-gold transition-colors">Sidewalk Cleaning</a></li>
-              <li><a href="#" className="hover:text-gold transition-colors">Patio & Deck</a></li>
-              <li><a href="#" className="hover:text-gold transition-colors">Commercial</a></li>
+          <div className="lg:col-span-3">
+            <h4 className="text-[11px] font-semibold tracking-[0.2em] uppercase text-white/50 mb-5">Services</h4>
+            <ul className="space-y-3 text-white/40 text-[14px]">
+              <li><a href="#services" className="hover:text-teal transition-colors duration-200">Roof Cleaning</a></li>
+              <li><a href="#services" className="hover:text-teal transition-colors duration-200">Driveway Cleaning</a></li>
+              <li><a href="#services" className="hover:text-teal transition-colors duration-200">Patio & Deck</a></li>
+              <li><a href="#services" className="hover:text-teal transition-colors duration-200">Sidewalk & Walkway</a></li>
+              <li><a href="#services" className="hover:text-teal transition-colors duration-200">Concrete Parking</a></li>
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h4 className="text-white font-bold mb-6">Contact</h4>
-            <ul className="space-y-3 text-gray-400 text-sm">
-              <li>Dallas-Fort Worth, TX</li>
-              <li>(555) 123-4567</li>
-              <li>info@royalpressurewashing.com</li>
+          <div className="lg:col-span-3">
+            <h4 className="text-[11px] font-semibold tracking-[0.2em] uppercase text-white/50 mb-5">Contact</h4>
+            <ul className="space-y-3 text-white/40 text-[14px]">
+              <li>Humble, TX 77396</li>
+              <li><a href="tel:+18324280914" className="hover:text-teal transition-colors duration-200">(832) 428-0914</a></li>
+              <li><a href="mailto:juanpa101923@gmail.com" className="hover:text-teal transition-colors duration-200 break-all">juanpa101923@gmail.com</a></li>
             </ul>
           </div>
 
-          {/* Social */}
-          <div>
-            <h4 className="text-white font-bold mb-6">Follow Us</h4>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-black transition-all">
-                <Facebook size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-black transition-all">
-                <Instagram size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-black transition-all">
-                <Twitter size={18} />
-              </a>
+          <div className="lg:col-span-2">
+            <h4 className="text-[11px] font-semibold tracking-[0.2em] uppercase text-white/50 mb-5">Social</h4>
+            <div className="flex gap-2">
+              {[
+                { icon: Facebook, label: "Facebook" },
+                { icon: Instagram, label: "Instagram" },
+                { icon: Twitter, label: "Twitter" },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href="#"
+                  className="w-9 h-9 bg-white/5 rounded-sm flex items-center justify-center text-white/40 hover:bg-teal hover:text-white transition-all duration-200"
+                  aria-label={social.label}
+                >
+                  <social.icon size={15} />
+                </a>
+              ))}
             </div>
           </div>
 
         </div>
 
-        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-500 text-xs">
-            © {new Date().getFullYear()} Royal Pressure Washing. All rights reserved.
+        <div className="border-t border-white/8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-white/25 text-[12px]">
+            &copy; {new Date().getFullYear()} Royal Pressure Washing. All rights reserved.
           </p>
-          <div className="flex gap-6 text-gray-500 text-xs">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+          <div className="flex gap-6 text-white/25 text-[12px]">
+            <a href="#" className="hover:text-white/50 transition-colors duration-200">Privacy Policy</a>
+            <a href="#" className="hover:text-white/50 transition-colors duration-200">Terms of Service</a>
           </div>
         </div>
       </div>

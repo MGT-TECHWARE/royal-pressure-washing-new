@@ -3,54 +3,52 @@ import { FadeIn } from './FadeIn';
 
 export const About = () => {
   return (
-    <section id="about" className="py-20 bg-dark relative overflow-hidden">
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-royal-blue/5 skew-x-12 transform translate-x-20" />
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          
-          {/* Image Side */}
-          <FadeIn direction="right">
+    <section id="about" className="py-24 md:py-32 bg-cream">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+
+          <FadeIn className="lg:col-span-5">
             <div className="relative">
-              <div className="absolute -inset-4 bg-gold/20 rounded-2xl transform -rotate-2 blur-lg" />
               <img
-                src="https://images.unsplash.com/photo-1581578731117-104f2a412729?q=80&w=1974&auto=format&fit=crop"
-                alt="Professional Pressure Washing"
-                className="relative rounded-2xl shadow-2xl border border-white/10 w-full object-cover aspect-[4/3]"
-                referrerPolicy="no-referrer"
+                src="/images/about.png"
+                alt="Professional pressure washing vinyl siding on a suburban home exterior"
+                className="rounded-sm w-full object-cover aspect-[3/4]"
               />
-              <div className="absolute -bottom-6 -right-6 bg-royal-blue p-6 rounded-xl border border-white/10 shadow-xl hidden md:block">
-                <p className="text-gold font-bold text-4xl mb-1">5+</p>
-                <p className="text-white text-sm uppercase tracking-wider">Years of<br />Excellence</p>
+              <div className="absolute -bottom-6 right-2 sm:-right-4 md:-right-8 bg-navy px-6 py-5 rounded-sm shadow-xl">
+                <p className="text-teal font-heading text-4xl">5+</p>
+                <p className="text-white/60 text-xs tracking-[0.15em] uppercase mt-1 font-medium">Years of Service</p>
               </div>
             </div>
           </FadeIn>
 
-          {/* Content Side */}
-          <FadeIn direction="left">
+          <FadeIn className="lg:col-span-7" delay={0.15}>
             <div>
-              <h2 className="text-gold font-bold tracking-widest uppercase text-sm mb-3">About Us</h2>
-              <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Elite-Level Exterior Cleaning for DFW
-              </h3>
-              <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                Royal Pressure Washing delivers elite-level exterior cleaning services throughout the Dallas–Fort Worth area. 
-                We combine professional-grade equipment, expert training, and meticulous attention to detail to restore and protect your property.
-                We don't just clean; we care for your home as if it were our own.
+              <div className="flex items-center gap-3 mb-6">
+                <div className="h-px w-10 bg-teal" />
+                <span className="text-teal text-[13px] font-semibold tracking-[0.2em] uppercase">About Us</span>
+              </div>
+
+              <h2 className="text-[clamp(1.75rem,3vw,2.75rem)] text-navy leading-[1.15] mb-6">
+                Elite-level exterior cleaning for the Greater Houston area
+              </h2>
+
+              <p className="text-text-secondary text-[17px] leading-[1.75] mb-10">
+                Royal Pressure Washing combines professional-grade equipment with safe
+                soft-wash techniques to restore and protect your property. From roofs and
+                driveways to decks and concrete parking — we care for your home as if it were our own.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4">
                 {[
-                  { icon: Shield, text: "Fully Insured" },
-                  { icon: Award, text: "Professionally Trained" },
-                  { icon: ThumbsUp, text: "100% Satisfaction" },
-                ].map((item, index) => (
-                  <div key={index} className="flex flex-col items-center text-center p-4 bg-white/5 rounded-xl border border-white/5 hover:border-gold/30 transition-colors">
-                    <div className="w-12 h-12 bg-royal-blue rounded-full flex items-center justify-center mb-3 text-gold">
-                      <item.icon size={24} />
+                  { icon: Shield, label: "Fully Insured" },
+                  { icon: Award, label: "Pro Trained" },
+                  { icon: ThumbsUp, label: "Satisfaction Guaranteed" },
+                ].map((item) => (
+                  <div key={item.label} className="text-center">
+                    <div className="w-11 h-11 bg-teal-light rounded-sm flex items-center justify-center mx-auto mb-3 text-teal">
+                      <item.icon size={20} strokeWidth={1.75} />
                     </div>
-                    <span className="font-semibold text-white text-sm">{item.text}</span>
+                    <span className="text-text-primary text-[11px] sm:text-[13px] font-medium leading-tight block">{item.label}</span>
                   </div>
                 ))}
               </div>

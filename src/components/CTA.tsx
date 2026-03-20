@@ -3,36 +3,35 @@ import { FadeIn } from './FadeIn';
 
 export const CTA = () => {
   return (
-    <section className="py-24 bg-dark relative overflow-hidden border-y border-white/5">
-      <div className="absolute inset-0 bg-gradient-to-r from-royal-blue/20 to-transparent" />
-      
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <FadeIn>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Ready to Restore Your Property?
+    <section className="relative bg-white overflow-hidden py-16 md:py-20">
+
+      <FadeIn>
+        <div className="relative z-10 text-center max-w-2xl mx-auto px-5 sm:px-8">
+          <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] text-navy leading-[1.15] mb-5">
+            Ready to restore your property?
           </h2>
-          <p className="text-xl text-gray-400 mb-10">
-            Get your free, no-obligation quote today and see why DFW trusts Royal Pressure Washing.
+          <p className="text-text-secondary text-[17px] mb-10 leading-relaxed">
+            Get your free, no-obligation quote today and see why Houston-area homeowners trust Royal Pressure Washing.
           </p>
-          
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#contact"
-              className="w-full sm:w-auto bg-gold hover:bg-gold-hover text-black font-bold py-4 px-10 rounded-full transition-all transform hover:scale-105 flex items-center justify-center gap-2 shadow-lg shadow-gold/20"
+              className="group w-full sm:w-auto bg-teal hover:bg-teal-dark text-white font-semibold py-3.5 px-8 rounded-md transition-colors duration-200 flex items-center justify-center gap-2.5 text-[15px]"
             >
               Get a Free Quote
-              <ArrowRight size={20} />
+              <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
             <a
-              href="tel:+1234567890"
-              className="w-full sm:w-auto bg-transparent hover:bg-white/5 text-white border border-white/30 font-bold py-4 px-10 rounded-full transition-all flex items-center justify-center gap-2"
+              href="tel:+18324280914"
+              className="w-full sm:w-auto text-text-secondary hover:text-navy font-medium py-3.5 px-4 transition-colors duration-200 flex items-center justify-center gap-2.5 text-[15px]"
             >
-              <Phone size={20} />
-              Call Now
+              <Phone size={15} />
+              (832) 428-0914
             </a>
           </div>
-        </FadeIn>
-      </div>
+        </div>
+      </FadeIn>
     </section>
   );
 };

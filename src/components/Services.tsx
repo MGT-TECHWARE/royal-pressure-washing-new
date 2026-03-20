@@ -1,58 +1,65 @@
-import { Home, Droplets, Footprints, Warehouse, Sparkles } from 'lucide-react';
+import { Home, Droplets, Footprints, Warehouse, Sparkles, ParkingSquare } from 'lucide-react';
 import { FadeIn } from './FadeIn';
 
 export const Services = () => {
   const services = [
     {
-      icon: Droplets,
-      title: "Driveway Cleaning",
-      description: "Remove oil stains, tire marks, and grime to instantly boost your curb appeal with our deep-clean pressure washing."
+      icon: Home,
+      title: "Roof Cleaning",
+      description: "Safe soft wash that removes mold, algae, and dark streaks without damaging your shingles."
     },
     {
-      icon: Home,
-      title: "House Washing (Soft Wash)",
-      description: "Safe, low-pressure cleaning that removes mold and algae without damaging your siding, stucco, or paint."
+      icon: Droplets,
+      title: "Driveway Cleaning",
+      description: "Remove oil stains, tire marks, and years of grime. Instantly boost your curb appeal."
+    },
+    {
+      icon: Sparkles,
+      title: "Patio & Deck",
+      description: "Restore the natural beauty of your outdoor living spaces — wood, stone, or composite."
     },
     {
       icon: Footprints,
       title: "Sidewalk & Walkway",
-      description: "Eliminate slippery moss and dirt from your pathways, making them safe and welcoming for guests."
+      description: "Eliminate slippery moss and built-up dirt. Safe and welcoming pathways, guaranteed."
     },
     {
-      icon: Sparkles,
-      title: "Patio & Deck Cleaning",
-      description: "Restore the natural beauty of your wood or stone outdoor living spaces, ready for your next gathering."
+      icon: ParkingSquare,
+      title: "Concrete Parking",
+      description: "Professional cleaning for parking lots and concrete surfaces. Keep your property looking its best."
     },
-    {
-      icon: Warehouse,
-      title: "Commercial Services",
-      description: "Keep your business looking professional with storefront, parking lot, and building exterior cleaning."
-    }
   ];
 
   return (
-    <section id="services" className="py-24 bg-royal-blue-light relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <FadeIn>
-            <h2 className="text-gold font-bold tracking-widest uppercase text-sm mb-3">Our Services</h2>
-            <h3 className="text-3xl md:text-5xl font-bold text-white mb-6">Premium Cleaning Solutions</h3>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              We use the right pressure and the best solutions for every surface, ensuring a deep clean without the damage.
+    <section id="services" className="py-24 md:py-32 bg-white">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <FadeIn>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+            <div className="max-w-lg">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="h-px w-10 bg-teal" />
+                <span className="text-teal text-[13px] font-semibold tracking-[0.2em] uppercase">Services</span>
+              </div>
+              <h2 className="text-[clamp(1.75rem,3vw,2.75rem)] text-navy leading-[1.15]">
+                The right solution for every surface
+              </h2>
+            </div>
+            <p className="text-text-secondary max-w-sm text-[15px] leading-relaxed md:text-right">
+              We match pressure, technique, and cleaning agents to your specific surface for a deep clean without damage.
             </p>
-          </FadeIn>
-        </div>
+          </div>
+        </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-stone rounded-sm overflow-hidden">
           {services.map((service, index) => (
-            <div key={index} className="h-full">
-              <FadeIn delay={index * 0.1}>
-                <div className="group bg-dark/50 p-8 rounded-2xl border border-white/5 hover:border-gold/50 transition-all duration-300 hover:-translate-y-2 h-full">
-                  <div className="w-14 h-14 bg-royal-blue rounded-xl flex items-center justify-center mb-6 text-gold group-hover:bg-gold group-hover:text-black transition-colors">
-                    <service.icon size={28} />
+            <div key={index}>
+              <FadeIn delay={index * 0.08}>
+                <div className="group bg-white p-8 md:p-10 h-full hover:bg-cream transition-colors duration-300">
+                  <div className="w-10 h-10 rounded-sm bg-teal-light flex items-center justify-center mb-6 text-teal group-hover:bg-teal group-hover:text-white transition-colors duration-300">
+                    <service.icon size={20} strokeWidth={1.75} />
                   </div>
-                  <h4 className="text-xl font-bold text-white mb-3">{service.title}</h4>
-                  <p className="text-gray-400 leading-relaxed">
+                  <h3 className="text-lg font-sans font-bold text-navy mb-2 tracking-tight">{service.title}</h3>
+                  <p className="text-text-secondary text-[15px] leading-relaxed">
                     {service.description}
                   </p>
                 </div>
