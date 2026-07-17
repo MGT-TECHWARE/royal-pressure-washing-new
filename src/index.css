@@ -1,46 +1,118 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "DM Serif Display", ui-serif, Georgia, serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Oswald", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy: #091E2C;
-  --color-navy-light: #112D3E;
-  --color-navy-muted: #1B4258;
-  --color-teal: #1B8CA8;
-  --color-teal-light: #DAF0F5;
-  --color-teal-dark: #14708A;
-  --color-gold: #C8941D;
-  --color-gold-light: #F5E6CC;
-  --color-cream: #F5F8FA;
-  --color-cream-dark: #E8EFF2;
-  --color-stone: #D0DCE0;
-  --color-text-primary: #091E2C;
-  --color-text-secondary: #3D5A68;
-  --color-text-tertiary: #7A96A2;
+  /* Royal palette — regal purple + warm off-white + deep navy */
+  --color-bg: #F7F4FC;
+  --color-surface: #EFE9F7;
+  --color-navy: #1A0A2E;
+  --color-navy-light: #2A1548;
+  --color-navy-deep: #120621;
+
+  --color-accent: #7C3AED;        /* royal purple */
+  --color-accent-hover: #6D28D9;
+  --color-accent-soft: #EDE4FD;
+  --color-accent-bright: #A855F7; /* brighter royal purple */
+
+  --color-text-primary: #1A0A2E;
+  --color-text-secondary: #4A3568;
+  --color-text-tertiary: #8B7CA5;
+  --color-border: #D5CDE5;
+
+  /* Legacy aliases kept so existing class names still work */
+  --color-teal: #7C3AED;
+  --color-teal-dark: #6D28D9;
+  --color-teal-light: #EDE4FD;
+  --color-gold: #A855F7;
+  --color-gold-light: #F3E8FF;
+  --color-cream: #F7F4FC;
+  --color-cream-dark: #EFE9F7;
+  --color-stone: #E2DCF0;
+  --color-navy-muted: #3D2660;
   --color-white: #FFFFFF;
-  --color-border: #C8D8DE;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-cream);
+  background-color: var(--color-bg);
   color: var(--color-text-primary);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
-h1, h2, h3 {
+/* Mustang-style heading treatment — Oswald, uppercase, tight leading */
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+  line-height: 1.08;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 ::selection {
-  background-color: var(--color-teal-light);
-  color: var(--color-navy);
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+/* Reusable section eyebrow — "Real Results", "Why Choose Us", etc. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 2.5rem;
+  height: 2px;
+  background-color: var(--color-accent);
+}
+
+/* Hero staggered word reveal */
+.hero-word-wrap {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.hero-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Before/After slider visual niceties */
+.ba-slider {
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.ba-slider img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Subtle gradient on header when over hero */
+.header-over-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: -1;
 }

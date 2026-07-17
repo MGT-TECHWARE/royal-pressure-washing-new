@@ -1,106 +1,114 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+
+const LINKS = [
+  { name: 'The Crown', href: '#about' },
+  { name: 'Services', href: '#services' },
+  { name: 'The Evidence', href: '#gallery' },
+  { name: 'Contact', href: '#contact' },
+];
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isOpen]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-sm shadow-[0_1px_0_rgba(0,0,0,0.06)] py-3'
-          : 'py-5'
-      }`}
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
+        ${scrolled
+          ? 'h-[72px] bg-white/95 backdrop-blur-md shadow-[0_2px_20px_rgba(0,0,0,0.08)]'
+          : 'h-[96px] bg-transparent header-over-hero'}`}
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="flex justify-between items-center">
-          <a href="#hero" className="block">
-            <img
-              src="/images/logo.png"
-              alt="Royal Pressure Washing"
-              className="h-16 sm:h-20 md:h-24 w-auto object-contain"
-            />
-          </a>
+      <div className="max-w-[1200px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between relative z-10">
+        <a href="#hero" className="flex items-center">
+          <img
+            src="/images/royal-pressure-logo.webp"
+            alt="Royal Pressure Washing"
+            className={`w-auto object-contain transition-all duration-300 ${scrolled ? 'h-12' : 'h-20 md:h-24'}`}
+          />
+        </a>
 
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`px-4 py-2 text-[15px] font-medium tracking-wide transition-colors duration-200 rounded-md ${
-                  scrolled
-                    ? 'text-text-secondary hover:text-navy hover:bg-stone/50'
-                    : 'text-white/75 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                {link.name}
-              </a>
+        <nav className="hidden md:flex items-center gap-8">
+          <ul className="flex items-center gap-7">
+            {LINKS.map((l) => (
+              <li key={l.name}>
+                <a
+                  href={l.href}
+                  className={`relative font-heading uppercase tracking-[0.12em] text-sm font-medium transition-colors
+                    ${scrolled ? 'text-[color:var(--color-accent)] hover:text-[color:var(--color-accent-hover)]' : 'text-white hover:text-[color:var(--color-accent-bright)]'}
+                    after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-full after:bg-[color:var(--color-accent-bright)]
+                    after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-200`}
+                  style={scrolled ? {} : { textShadow: '0 1px 3px rgba(0,0,0,0.3)' }}
+                >
+                  {l.name}
+                </a>
+              </li>
             ))}
-            <a
-              href="#contact"
-              className="ml-4 bg-teal hover:bg-teal-dark text-white font-semibold py-2.5 px-6 rounded-md transition-colors duration-200 flex items-center gap-2 text-[15px] tracking-wide"
-            >
-              <Phone size={14} strokeWidth={2.5} />
-              Free Quote
-            </a>
-          </div>
-
-          <button
-            className={`md:hidden transition-colors p-1 ${scrolled ? 'text-navy' : 'text-white'}`}
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          </ul>
+          <a
+            href="#contact"
+            className={`inline-flex items-center font-heading uppercase tracking-[0.08em] text-sm px-5 py-2.5 border-2 transition-all
+              ${scrolled
+                ? 'bg-[color:var(--color-accent)] border-[color:var(--color-accent)] text-white hover:bg-[color:var(--color-accent-hover)] hover:border-[color:var(--color-accent-hover)]'
+                : 'border-white text-white hover:bg-[color:var(--color-accent)] hover:border-[color:var(--color-accent)]'}`}
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+            Get My Free Quote
+          </a>
+        </nav>
+
+        <button
+          className="md:hidden p-2 z-[102]"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen((v) => !v)}
+        >
+          {isOpen
+            ? <X size={26} className="text-white" />
+            : <Menu size={26} className={scrolled ? 'text-[color:var(--color-accent)]' : 'text-white'} />}
+        </button>
       </div>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            className="md:hidden bg-white border-t border-stone overflow-hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[98] bg-[color:var(--color-navy)] md:hidden flex flex-col items-center justify-center gap-8 px-6"
           >
-            <div className="px-5 pt-3 pb-6 space-y-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="block px-4 py-3 text-[15px] font-medium text-text-secondary hover:text-navy hover:bg-cream rounded-md transition-colors"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ))}
+            {LINKS.map((l) => (
               <a
-                href="#contact"
-                className="block w-full text-center mt-3 bg-teal hover:bg-teal-dark text-white font-semibold py-3 rounded-md transition-colors text-[15px]"
+                key={l.name}
+                href={l.href}
                 onClick={() => setIsOpen(false)}
+                className="font-heading uppercase text-3xl tracking-wide text-white hover:text-[color:var(--color-accent-bright)] transition-colors"
               >
-                Get a Free Quote
+                {l.name}
               </a>
-            </div>
+            ))}
+            <a
+              href="#contact"
+              onClick={() => setIsOpen(false)}
+              className="mt-4 inline-flex items-center justify-center font-heading uppercase tracking-wider px-7 py-3 bg-[color:var(--color-accent)] hover:bg-[color:var(--color-accent-hover)] text-white"
+            >
+              Get My Free Quote
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 };

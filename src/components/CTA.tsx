@@ -1,33 +1,32 @@
-import { ArrowRight, Phone } from 'lucide-react';
 import { FadeIn } from './FadeIn';
 
 export const CTA = () => {
   return (
-    <section className="relative bg-white overflow-hidden py-16 md:py-20">
-
+    <section className="py-20 md:py-24 bg-[color:var(--color-bg)]">
       <FadeIn>
-        <div className="relative z-10 text-center max-w-2xl mx-auto px-5 sm:px-8">
-          <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] text-navy leading-[1.15] mb-5">
-            Ready to restore your property?
+        <div className="max-w-3xl mx-auto text-center px-6 sm:px-10">
+          <span className="eyebrow mb-5">Treat Your Home Like Royalty</span>
+          <h2 className="text-[clamp(2rem,4vw,3rem)] text-[color:var(--color-navy)] mt-3 mb-5 leading-[1.1]">
+            Ready To Restore Your Property?
           </h2>
-          <p className="text-text-secondary text-[17px] mb-10 leading-relaxed">
-            Get your free, no-obligation quote today and see why Houston-area homeowners trust Royal Pressure Washing.
+          <p className="text-[color:var(--color-text-secondary)] text-lg leading-relaxed mb-8">
+            Contact Royal Pressure Washing today for your free estimate.
+            Orlando, FL &amp; Central Florida's premier exterior cleaning team.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
             <a
               href="#contact"
-              className="group w-full sm:w-auto bg-teal hover:bg-teal-dark text-white font-semibold py-3.5 px-8 rounded-md transition-colors duration-200 flex items-center justify-center gap-2.5 text-[15px]"
+              className="inline-flex items-center justify-center px-8 py-3.5 bg-[color:var(--color-accent)] hover:bg-[color:var(--color-accent-hover)] text-white font-heading uppercase tracking-wider text-lg font-medium transition-all hover:-translate-y-0.5 shadow-lg shadow-purple-900/25"
             >
               Get a Free Quote
-              <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
             <a
-              href="tel:+18324280914"
-              className="w-full sm:w-auto text-text-secondary hover:text-navy font-medium py-3.5 px-4 transition-colors duration-200 flex items-center justify-center gap-2.5 text-[15px]"
+              href="tel:+12058341801"
+              className="relative inline-block pb-1 font-heading uppercase tracking-wider text-lg text-[color:var(--color-navy)]
+                         after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px]
+                         after:bg-[color:var(--color-accent)] after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-300"
             >
-              <Phone size={15} />
-              (832) 428-0914
+              (205) 834-1801
             </a>
           </div>
         </div>

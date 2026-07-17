@@ -2,11 +2,14 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Services } from './components/Services';
+import { FeelProud } from './components/FeelProud';
+import { Benefits } from './components/Benefits';
+import { ServiceDetails } from './components/ServiceDetails';
 import { Gallery } from './components/Gallery';
-import { WhyChooseUs } from './components/WhyChooseUs';
 import { CTA } from './components/CTA';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { StickyMobileCTA } from './components/StickyMobileCTA';
 
 export default function App() {
   return (
@@ -16,12 +19,15 @@ export default function App() {
         <Hero />
         <About />
         <Services />
+        <FeelProud />
+        <Benefits />
+        <ServiceDetails />
         <Gallery />
-        <WhyChooseUs />
         <CTA />
         <Contact />
       </main>
       <Footer />
+      <StickyMobileCTA />
     </div>
   );
 }
